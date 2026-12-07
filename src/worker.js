@@ -109,9 +109,12 @@ export async function handleChat(request, env) {
 
     if (first.call && first.call.name === "registrar_interesado") {
       lead = first.call.args || {};
+      // Se devuelve a Gemini su propia respuesta tal cual (incluye sus firmas internas),
+      // seguida del resultado de la función.
+      const modelTurn = first.modelContent || { role: "model", parts: [{ functionCall: first.call }] };
       const followUp = [
         ...contents,
-        { role: "model", parts: [{ functionCall: first.call }] },
+        modelTurn,
         {
           role: "user",
           parts: [
@@ -124,7 +127,13 @@ export async function handleChat(request, env) {
           ],
         },
       ];
-      first = await callGemini(env, followUp);
+      try {
+        first = await callGemini(env, followUp);
+      } catch (err) {
+        // El interesado ya está recogido: no se pierde aunque falle la frase de cierre.
+        console.error("segunda llamada: " + String(err));
+        first = { text: "" };
+      }
     }
 
     const reply =
