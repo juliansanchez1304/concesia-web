@@ -85,7 +85,7 @@ async function callGemini(env, contents) {
 }
 
 export async function handleChat(request, env) {
-  if (!env.GEMINI_API_KEY) return json({ error: "no_configurado" }, 503);
+  if (!env.GEMINI_API_KEY) return json({ error: "no_configurado", detail: "Falta la clave GEMINI_API_KEY en Cloudflare", v: VERSION }, 503);
 
   const origin = request.headers.get("origin");
   if (origin && new URL(origin).host !== new URL(request.url).host) {
