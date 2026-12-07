@@ -111,7 +111,8 @@
           var msg =
             res.status === 429
               ? "Vas muy rápido, espera unos segundos y vuelve a escribirme."
-              : "Ahora mismo no puedo responder. Inténtalo de nuevo en un momento.";
+              : "Ahora mismo no puedo responder. Inténtalo de nuevo en un momento." +
+                (res.body && res.body.detail ? "\n\n[Diagnóstico: " + res.body.v + " · " + res.body.detail + "]" : "");
           add("bot", msg);
           history.pop();
           return;
