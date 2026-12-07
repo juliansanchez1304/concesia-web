@@ -1,6 +1,5 @@
 import { SYSTEM_PROMPT } from "./prompt.js";
 
-const VERSION = "2026-12-07-c";
 const MAX_MESSAGES = 24;
 const MAX_CHARS = 1200;
 const RATE_LIMIT = 15; // peticiones por minuto y por IP (por instancia del Worker)
@@ -85,7 +84,7 @@ async function callGemini(env, contents) {
 }
 
 export async function handleChat(request, env) {
-  if (!env.GEMINI_API_KEY) return json({ error: "no_configurado", detail: "Falta la clave GEMINI_API_KEY en Cloudflare", v: VERSION }, 503);
+  if (!env.GEMINI_API_KEY) return json({ error: "no_configurado" }, 503);
 
   const origin = request.headers.get("origin");
   if (origin && new URL(origin).host !== new URL(request.url).host) {
@@ -142,12 +141,10 @@ export async function handleChat(request, env) {
       (lead
         ? "Perfecto, ya está anotado. Un asesor del concesionario se pondrá en contacto contigo."
         : "Perdona, no he podido responder ahora mismo. ¿Puedes repetirlo?");
-    return json({ reply, lead, v: VERSION });
+    return json({ reply, lead });
   } catch (err) {
     console.error(String(err));
-    // Código de diagnóstico temporal para la fase de demostración (sin datos sensibles).
-    const detail = String(err).replace(/AIza[0-9A-Za-z_-]+/g, "[clave]").slice(0, 220);
-    return json({ error: "servicio_no_disponible", detail, v: VERSION }, 502);
+    return json({ error: "servicio_no_disponible" }, 502);
   }
 }
 
