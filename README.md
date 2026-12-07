@@ -6,5 +6,4 @@ Sitio estático (HTML y CSS) en la carpeta `public/`. Se publica en Cloudflare c
 
 ## Pendiente antes de captar clientes
 
-- En `public/index.html`, sustituir `CAMBIAR_ID_FORMSPREE` en el formulario por el ID real de Formspree.
 - Añadir las páginas legales (aviso legal y política de privacidad) antes de captar datos.
