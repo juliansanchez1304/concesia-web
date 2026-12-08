@@ -107,11 +107,11 @@ section{padding:72px 0}
 .contact-text p{color:var(--muted)}
 .form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;gap:14px;box-shadow:0 8px 30px rgba(11,27,43,.07)}
 .form label{display:grid;gap:6px;font-size:.9rem;color:var(--muted)}
-.form input[type=text],.form input[type=email],.form input[type=tel],.form textarea{
+.form input[type=text],.form input[type=email],.form input[type=tel],.form select,.form textarea{
   width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
   background:#fff;color:var(--text);font:inherit;
 }
-.form input:focus,.form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .form .check{grid-template-columns:auto 1fr;align-items:start;gap:10px;font-size:.85rem}
 .form .check input{margin-top:4px}
 
@@ -181,3 +181,12 @@ section{padding:72px 0}
   .chat{right:10px;bottom:10px}
   .chat-panel{height:calc(100vh - 20px);height:calc(100dvh - 20px);width:calc(100vw - 20px)}
 }
+
+/* Sectores */
+.ev-wrap{padding:0 0 72px;background:var(--bg)}
+.ev-wrap .ev{margin-top:0}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(23,196,133,.16);color:var(--accent-text);margin-bottom:12px}
+.badge-soon{background:var(--bg-2);color:var(--muted);border:1px solid var(--line)}
+.card.soon{opacity:.85}
+.card-link{color:var(--accent-text);font-weight:700;text-decoration:none}
+.card-link:hover{text-decoration:underline}
