@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://concesia-web.juliansanchez1304.workers.dev/sitemap.xml
+Sitemap: https://concesia-web.concesia.workers.dev/sitemap.xml
